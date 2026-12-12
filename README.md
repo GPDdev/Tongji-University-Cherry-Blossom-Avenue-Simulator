@@ -7,38 +7,17 @@ A Unity-based simulation project that recreates Tongji University's Sakura Avenu
 
 ---
 
-## Preview / 效果预览
+## What is included / 仓库内容
 
-> Put demo videos or screenshots in a `Docs/` or `Media/` folder, then update the path below.  
-> 建议将演示视频或截图放入 `Docs/` 或 `Media/` 文件夹，并修改下面的路径。
+This repository contains 11 Unity C# scripts and their `.meta` files. You can study the flow estimator or import the scripts into a scene you create. The original campus scene, prefabs, textures and Unity project settings are not included.
 
-```html
-<video src="./Docs/demo.mp4" controls width="720"></video>
-```
-
-Or use images:
-
-```markdown
-![Preview](./Docs/preview.png)
-```
-
----
-
-## GitHub Description / 仓库简介
-
-**English:**  
-Unity simulation of Tongji University's Sakura Avenue, featuring pedestrian and bicycle flow generation, IPF-based OD flow estimation, NavMesh movement, carbon labels, and first-person roaming.
-
-**中文：**  
-基于 Unity 的同济大学樱花大道模拟项目，包含人流与自行车流生成、IPF OD 流量估算、NavMesh 移动、碳排/碳汇标签以及第一人称漫游功能。
-
----
+仓库包含 11 个 C# 脚本及对应的 `.meta` 文件。原校园场景、预制体、贴图和 Unity 工程设置未随脚本发布。若只关注流量估算，可以从 [IpfFlowEstimation.cs](IpfFlowEstimation.cs) 中的 `G_CalculateIPF` 读起，再看 [CharacterManager.cs](CharacterManager.cs) 如何分别处理步行、跑步和自行车流量。
 
 ## Features / 功能特点
 
 - **Sakura Avenue scene simulation / 樱花大道场景模拟**  
-  Recreates the spatial environment of Tongji University's Sakura Avenue as an interactive Unity scene.  
-  构建同济大学樱花大道的三维模拟场景，支持在 Unity 中实时浏览。
+  The scripts drive pedestrian and bicycle movement in a separately prepared Unity scene.  
+  在另行搭建的樱花大道场景中，脚本驱动人流和自行车流。
 
 - **Pedestrian and bicycle flow / 人流与自行车流模拟**  
   Supports slow walking, fast walking/running, and bicycle movement types.  
@@ -179,73 +158,16 @@ Important scene requirements:
 
 ## How to Run / 运行方式
 
-1. Clone or download the repository.  
-   克隆或下载本仓库。
+1. Create or open a Unity project and copy the `.cs` files with their matching `.meta` files into `Assets/Scripts/`.  
+   新建或打开 Unity 工程，将根目录的 `.cs` 文件及配套的 `.meta` 文件一起复制到 `Assets/Scripts/`。
+2. Prepare the scene, bake its NavMesh and add the prefabs under `Resources/Model/` as listed above.  
+   自行准备场景，烘焙 NavMesh，并按上面的目录结构放置标签和角色预制体。
+3. Create `CharacterParent`, assign stations and configure the flow arrays in `CharacterManager`. Each station needs `range1` and `range2` child objects.  
+   创建 `CharacterParent`，在 `CharacterManager` 中指定各站点及其进出流量。给每个站点添加 `range1`、`range2` 两个子物体。
+4. Press **Play** and check the flow matrices in the Console before adjusting the scene.  
+   点击 **Play**，在控制台核对流量矩阵，再调整场景中的角色生成参数。
 
-2. Open the project with Unity `2022.3.62f3c1`.  
-   使用 Unity `2022.3.62f3c1` 打开项目。
+## License / 许可证
 
-3. Open the main scene from the `Assets/Scenes/` folder.  
-   从 `Assets/Scenes/` 文件夹打开主场景。
-
-4. Check that NavMesh, station objects, prefabs, and `CharacterManager` parameters are correctly configured.  
-   检查 NavMesh、站点对象、预制体以及 `CharacterManager` 参数是否配置正确。
-
-5. Press **Play** in the Unity Editor.  
-   点击 Unity 编辑器中的 **Play** 按钮运行。
-
----
-
-## Repository Size Notice / 仓库体积说明
-
-Unity projects can become very large because of generated folders and imported media assets. Do **not** upload the following folders to GitHub:
-
-Unity 项目通常体积较大，尤其是生成缓存和素材资源。以下文件夹不建议上传到 GitHub：
-
-```text
-Library/
-Temp/
-Obj/
-Build/
-Builds/
-Logs/
-UserSettings/
-.vs/
-```
-
-For large models, videos, textures, or binary assets, consider using **Git LFS** or uploading them through GitHub Releases.  
-对于较大的模型、视频、贴图或二进制资源，建议使用 **Git LFS**，或通过 GitHub Releases 单独发布。
-
----
-
-## Suggested GitHub Upload Structure / 推荐上传结构
-
-```text
-Tongji-Sakura-Avenue-Simulation/
-├── Assets/
-│   ├── Scenes/
-│   ├── Scripts/
-│   ├── Resources/
-│   ├── Models/
-│   ├── Materials/
-│   ├── Textures/
-│   └── Prefabs/
-├── Packages/
-├── ProjectSettings/
-├── Docs/
-│   ├── preview.png
-│   └── demo.mp4
-├── README.md
-└── .gitignore
-```
-
----
-
-## Notes / 说明
-
-This repository is intended for campus environment simulation, pedestrian/bicycle flow visualization, and Unity-based interactive scene demonstration.  
-本仓库适用于校园空间环境模拟、人流/自行车流可视化，以及基于 Unity 的交互式场景展示。
-
-
-GitHub_Description.txt
-English:
+The scripts are licensed under the [Apache License 2.0](LICENSE).  
+本仓库中的脚本采用 [Apache License 2.0](LICENSE)。
